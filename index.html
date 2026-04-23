@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neelam's Young Master - Hair & Beauty Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Jost', sans-serif; color: #2c2c2c; background: #fdfaf6; overflow-x: hidden; }
+h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; }
+.hindi { font-family: 'Tiro Devanagari Hindi', serif; }
+
+/* LANGUAGE TOGGLE */
+.lang-bar {
+  background: #1a1a2e;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 8px 20px;
+  gap: 10px;
+}
+.lang-btn {
+  background: none;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.7);
+  padding: 5px 14px;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border-radius: 20px;
+  font-family: 'Jost', sans-serif;
+  transition: all 0.3s;
+}
+.lang-btn.active {
+  background: #c9a96e;
+  border-color: #c9a96e;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* BANNER */
+.banner {
+  background: linear-gradient(90deg, #8b1a4a, #c9a96e, #8b1a4a);
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+  text-align: center;
+  padding: 9px 16px;
+  font-size: 0.8rem;
+  color: #fff;
+  font-weight: 500;
+}
+@keyframes shimmer { to { background-position: 200% center; } }
+
+/* NAV */
+nav {
+  background: #fdfaf6;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo-wrap { display: flex; flex-direction: column; }
+.logo-en { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: #2c2c2c; line-height: 1.2; }
+.logo-en span { color: #c9a96e; font-style: italic; }
+.logo-hi { font-family: 'Tiro Devanagari Hindi', serif; font-size: 0.82rem; color: #8b1a4a; line-height: 1.4; }
+.logo-sub { font-size: 0.65rem; color: #888; letter-spacing: 0.08em; text-transform: uppercase; }
+.hamburger { background: none; border: none; cursor: pointer; padding: 6px; display: flex; flex-direction: column; gap: 5px; }
+.hamburger span { display: block; width: 24px; height: 2px; background: #2c2c2c; border-radius: 2px; }
+
+/* MOBILE MENU */
+.mobile-menu { display: none; position: fixed; inset: 0; background: #fdfaf6; z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: #2c2c2c; text-decoration: none; font-style: italic; }
+.close-btn { position: absolute; top: 20px; right: 24px; font-size: 1.8rem; background: none; border: none; cursor: pointer; color: #2c2c2c; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #8b1a4a 0%, #c0395f 50%, #e8607a 100%);
+  padding: 70px 24px 60px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-badge { display: inline-block; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #ffd6e0; margin-bottom: 14px; position: relative; }
+.hero h1 { font-size: 2.4rem; font-weight: 400; line-height: 1.2; margin-bottom: 8px; color: #fff; position: relative; }
+.hero h1 em { font-style: italic; color: #ffd6e0; }
+.hero-hi { font-family: 'Tiro Devanagari Hindi', serif; font-size: 1.1rem; color: rgba(255,255,255,0.85); margin-bottom: 16px; position: relative; }
+.hero p { font-size: 0.92rem; line-height: 1.8; color: rgba(255,255,255,0.88); max-width: 400px; margin: 0 auto 28px; font-weight: 300; position: relative; }
+.hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; position: relative; }
+.btn-white { background: #fff; color: #8b1a4a; padding: 12px 26px; border-radius: 3px; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; font-weight: 600; transition: all 0.3s; }
+.btn-white:hover { background: #c9a96e; color: #fff; }
+.btn-outline-white { border: 2px solid #fff; color: #fff; padding: 10px 26px; border-radius: 3px; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; font-weight: 500; transition: all 0.3s; }
+.btn-outline-white:hover { background: #fff; color: #8b1a4a; }
+
+/* TIMING BAR */
+.timing-bar {
+  background: #1a1a2e;
+  color: rgba(255,255,255,0.85);
+  text-align: center;
+  padding: 12px 20px;
+  font-size: 0.82rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+}
+.timing-bar i { color: #c9a96e; margin-right: 6px; }
+.timing-open { color: #4caf50; font-weight: 600; }
+
+/* SECTIONS */
+section { padding: 52px 20px; }
+.section-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a96e; display: block; margin-bottom: 8px; }
+.section-title { font-size: 1.9rem; font-weight: 400; margin-bottom: 6px; line-height: 1.2; }
+.section-title em { font-style: italic; color: #8b1a4a; }
+.section-title-hi { font-family: 'Tiro Devanagari Hindi', serif; font-size: 1rem; color: #8b1a4a; margin-bottom: 14px; display: block; }
+.divider { width: 44px; height: 2px; background: #c9a96e; margin-bottom: 26px; }
+.divider.center { margin: 0 auto 26px; }
+
+/* ABOUT */
+#about { background: #fdfaf6; }
+.about-img { width: 100%; border-radius: 6px; margin-bottom: 22px; height: 230px; object-fit: cover; }
+.about-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 24px; }
+.about-gallery img { width: 100%; height: 150px; object-fit: cover; border-radius: 6px; transition: transform 0.3s; }
+.about-gallery img:hover { transform: scale(1.03); }
+.about-gallery img:first-child { grid-column: 1/-1; height: 210px; }
+.about-text p { color: #666; line-height: 1.9; font-size: 0.92rem; font-weight: 300; margin-bottom: 12px; }
+.about-text p.hindi { font-size: 0.96rem; }
+.stats-row { display: flex; gap: 0; margin-top: 22px; }
+.stat { flex: 1; text-align: center; padding: 16px 8px; background: #fbeef1; }
+.stat:nth-child(2) { background: #f5ede3; }
+.stat:nth-child(3) { background: #fbeef1; }
+.stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: #8b1a4a; line-height: 1; }
+.stat-txt { font-size: 0.7rem; color: #888; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+
+/* SERVICES */
+#services { background: #f5ede3; }
+.services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.service-card { background: #fff; padding: 18px 14px; border-radius: 6px; box-shadow: 0 3px 14px rgba(0,0,0,0.06); border-left: 3px solid #e8a0b0; transition: transform 0.3s; }
+.service-card:hover { transform: translateY(-3px); }
+.service-icon { width: 40px; height: 40px; background: #fbeef1; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+.service-icon i { color: #8b1a4a; font-size: 1rem; }
+.service-card h3 { font-size: 1.05rem; margin-bottom: 4px; line-height: 1.2; }
+.service-card .hi-name { font-family: 'Tiro Devanagari Hindi', serif; font-size: 0.78rem; color: #8b1a4a; display: block; margin-bottom: 6px; }
+.service-card p { font-size: 0.78rem; color: #888; line-height: 1.6; margin-bottom: 10px; font-weight: 300; }
+.service-price { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: #c9a96e; font-weight: 600; }
+.service-price span { font-size: 0.75rem; color: #aaa; font-weight: 300; }
+
+/* TIMING */
+#timing { background: #1a1a2e; color: #fff; }
+#timing .section-label { color: #c9a96e; }
+#timing .section-title { color: #fff; }
+#timing .section-title em { color: #e8a0b0; }
+#timing .section-title-hi { color: #e8a0b0; }
+#timing .divider { background: #c9a96e; }
+.timing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.timing-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); padding: 14px 16px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
+.day-name { font-size: 0.88rem; font-weight: 500; }
+.day-hi { font-family: 'Tiro Devanagari Hindi', serif; font-size: 0.75rem; color: rgba(255,255,255,0.55); display: block; }
+.day-time { font-size: 0.78rem; color: #c9a96e; font-weight: 500; text-align: right; }
+.open-badge { display: inline-block; background: #4caf50; color: #fff; font-size: 0.65rem; padding: 2px 8px; border-radius: 10px; margin-top: 3px; }
+
+/* TESTIMONIALS */
+#testimonials { background: #fdfaf6; }
+.testi-cards { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.testi-card { background: #fff; border: 1px solid #f0e0e8; padding: 22px 18px; border-radius: 6px; box-shadow: 0 3px 14px rgba(0,0,0,0.05); }
+.stars { color: #c9a96e; margin-bottom: 10px; letter-spacing: 2px; }
+.testi-card p { font-size: 0.88rem; color: #666; line-height: 1.8; font-style: italic; font-weight: 300; margin-bottom: 14px; }
+.testi-author { display: flex; align-items: center; gap: 10px; }
+
+.testi-avatar-init {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, #8b1a4a, #c9a96e);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 600; font-size: 0.9rem;
+  flex-shrink: 0; border: 2px solid #c9a96e;
+}
+
+.testi-author img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid #c9a96e; }
+.testi-name { font-size: 0.88rem; color: #2c2c2c; font-weight: 500; }
+.testi-role { font-size: 0.72rem; color: #aaa; }
+
+/* SOCIAL */
+#social { background: #fff; text-align: center; }
+.social-cards { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 10px; }
+.social-card { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 38px; border-radius: 10px; text-decoration: none; min-width: 130px; transition: transform 0.3s; }
+.social-card:hover { transform: translateY(-5px); }
+.social-card.instagram { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.social-card.facebook { background: #1877f2; }
+.social-card i { font-size: 2.2rem; color: #fff; }
+.social-card span { font-size: 0.88rem; color: #fff; font-weight: 500; }
+
+/* BOOKING */
+#booking { background: #fbeef1; }
+.booking-perks { list-style: none; margin-bottom: 22px; }
+.booking-perks li { display: flex; align-items: center; gap: 10px; font-size: 0.86rem; color: #2c2c2c; margin-bottom: 9px; }
+.booking-perks li i { color: #c9a96e; }
+.form-box { background: #fff; padding: 26px 18px; border-radius: 8px; box-shadow: 0 8px 28px rgba(0,0,0,0.08); }
+.form-box h3 { font-size: 1.4rem; margin-bottom: 18px; }
+.form-group { margin-bottom: 13px; }
+.form-group label { display: block; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: #888; margin-bottom: 5px; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px 13px; border: 1.5px solid #e8d5c4; border-radius: 3px; font-family: 'Jost', sans-serif; font-size: 0.9rem; color: #2c2c2c; background: #fdfaf6; outline: none; transition: border-color 0.3s; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #8b1a4a; }
+.submit-btn { width: 100%; background: #8b1a4a; color: #fff; border: none; padding: 14px; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; font-family: 'Jost', sans-serif; cursor: pointer; border-radius: 3px; margin-top: 6px; transition: background 0.3s; }
+.submit-btn:hover { background: #c9a96e; }
+
+/* NEWSLETTER */
+.newsletter { background: #f5ede3; text-align: center; padding: 52px 20px; }
+.newsletter h2 { font-size: 1.7rem; margin-bottom: 8px; }
+.newsletter p { color: #888; font-size: 0.9rem; margin-bottom: 22px; font-weight: 300; }
+.nl-form { display: flex; max-width: 400px; margin: 0 auto; }
+.nl-form input { flex: 1; padding: 12px 14px; border: 1.5px solid #e8d5c4; border-right: none; border-radius: 3px 0 0 3px; font-family: 'Jost', sans-serif; font-size: 0.88rem; outline: none; background: #fff; }
+.nl-form button { background: #8b1a4a; color: #fff; border: none; padding: 12px 18px; font-size: 0.76rem; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'Jost', sans-serif; cursor: pointer; border-radius: 0 3px 3px 0; transition: background 0.3s; }
+.nl-form button:hover { background: #c9a96e; }
+
+/* CONTACT */
+#contact { background: #fdfaf6; }
+.contact-detail { display: flex; gap: 14px; margin-bottom: 18px; align-items: flex-start; }
+.contact-icon { width: 40px; height: 40px; background: #fbeef1; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #8b1a4a; font-size: 0.95rem; }
+.contact-detail h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #aaa; margin-bottom: 3px; }
+.contact-detail p { font-size: 0.88rem; color: #2c2c2c; font-weight: 300; line-height: 1.6; }
+.map-wrap { border-radius: 8px; overflow: hidden; margin-top: 22px; height: 240px; }
+.map-wrap iframe { width: 100%; height: 100%; border: 0; }
+.social-icons { display: flex; gap: 10px; margin-top: 18px; }
+.s-icon { width: 38px; height: 38px; border: 1.5px solid #e8d5c4; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #2c2c2c; font-size: 0.9rem; text-decoration: none; transition: all 0.3s; }
+.s-icon:hover { background: #8b1a4a; color: #fff; border-color: #8b1a4a; }
+
+/* FOOTER */
+footer { background: #1a1a2e; color: rgba(255,255,255,0.55); text-align: center; padding: 32px 20px; font-size: 0.8rem; line-height: 2; }
+footer a { color: #e8d5b0; text-decoration: none; }
+.footer-logo-en { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: #fff; font-style: italic; display: block; }
+.footer-logo-hi { font-family: 'Tiro Devanagari Hindi', serif; font-size: 0.9rem; color: #c9a96e; display: block; margin-bottom: 8px; }
+
+/* WHATSAPP */
+.whatsapp-btn { position: fixed; bottom: 20px; right: 16px; width: 54px; height: 54px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.5rem; text-decoration: none; z-index: 998; box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+
+/* LANGUAGE HIDE/SHOW */
+.en-content { display: block; }
+.hi-content { display: none; }
+body.hindi-mode .en-content { display: none; }
+body.hindi-mode .hi-content { display: block; }
+body.hindi-mode h1, body.hindi-mode h2, body.hindi-mode h3, body.hindi-mode h4 { font-family: 'Tiro Devanagari Hindi', serif; }
+</style>
+</head>
+<body>
+
+<!-- Language Bar -->
+<div class="lang-bar">
+  <span style="color:rgba(255,255,255,0.5);font-size:0.75rem;">Language:</span>
+  <button class="lang-btn active" id="btnEn" onclick="setLang('en')">English</button>
+  <button class="lang-btn" id="btnHi" onclick="setLang('hi')">हिंदी</button>
+</div>
+
+<!-- Banner -->
+<div class="banner">
+  <span class="en-content">✨ Unisex Salon — Hair, Beauty & Bridal Services in Dehradun ✨</span>
+  <span class="hi-content">✨ यूनिसेक्स सैलून — देहरादून में हेयर, ब्यूटी और ब्राइडल सर्विस ✨</span>
+</div>
+
+<!-- Nav -->
+<nav>
+  <div class="logo-wrap">
+    <span class="logo-en">Neelam's <span>Young Master</span></span>
+    <span class="logo-hi">नीलाम्स यंग मास्टर</span>
+    <span class="logo-sub">Hair & Beauty Studio · Unisex Salon</span>
+  </div>
+  <button class="hamburger" id="menuBtn">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" id="closeBtn">✕</button>
+  <a href="#about" class="menu-link"><span class="en-content">About</span><span class="hi-content">हमारे बारे में</span></a>
+  <a href="#services" class="menu-link"><span class="en-content">Services</span><span class="hi-content">सेवाएं</span></a>
+  <a href="#timing" class="menu-link"><span class="en-content">Timings</span><span class="hi-content">समय</span></a>
+  <a href="#social" class="menu-link"><span class="en-content">Social Media</span><span class="hi-content">सोशल मीडिया</span></a>
+  <a href="#booking" class="menu-link"><span class="en-content">Book Now</span><span class="hi-content">अपॉइंटमेंट बुक करें</span></a>
+  <a href="#contact" class="menu-link"><span class="en-content">Contact</span><span class="hi-content">संपर्क</span></a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <span class="hero-badge">
+    <span class="en-content">Dehradun's Premium Unisex Salon</span>
+    <span class="hi-content">देहरादून का प्रीमियम यूनिसेक्स सैलून</span>
+  </span>
+  <h1>
+    <span class="en-content">Look Good,<br><em>Feel Amazing</em></span>
+    <span class="hi-content">अच्छे दिखें,<br><em>शानदार महसूस करें</em></span>
+  </h1>
+  <p>
+    <span class="en-content">Neelam's Young Master — where style meets perfection. Premium hair, beauty & bridal services for everyone.</span>
+    <span class="hi-content">नीलाम्स यंग मास्टर — जहाँ स्टाइल मिलती है परफेक्शन से। सभी के लिए प्रीमियम हेयर, ब्यूटी और ब्राइडल सर्विस।</span>
+  </p>
+  <div class="hero-btns">
+    <a href="#booking" class="btn-white">
+      <span class="en-content">Book Appointment</span>
+      <span class="hi-content">अपॉइंटमेंट बुक करें</span>
+    </a>
+    <a href="#services" class="btn-outline-white">
+      <span class="en-content">View Services</span>
+      <span class="hi-content">सेवाएं देखें</span>
+    </a>
+  </div>
+</section>
+
+<!-- TIMING BAR -->
+<div class="timing-bar">
+  <span><i class="fas fa-clock"></i>
+    <span class="en-content">Mon – Sun: 10:00 AM – 8:00 PM</span>
+    <span class="hi-content">सोम – रवि: सुबह 10 बजे – रात 8 बजे</span>
+  </span>
+  <span class="timing-open">● <span class="en-content">Open Today</span><span class="hi-content">आज खुला है</span></span>
+  <span><i class="fas fa-phone"></i> 99971 88988</span>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <span class="section-label">
+    <span class="en-content">About Us</span>
+    <span class="hi-content">हमारे बारे में</span>
+  </span>
+  <h2 class="section-title">
+    <span class="en-content">Your Style, <em>Our Passion</em></span>
+    <span class="hi-content">आपका स्टाइल, <em>हमारा जुनून</em></span>
+  </h2>
+  <div class="divider"></div>
+  <div class="about-gallery">
+  <img src="https://lh3.googleusercontent.com/pw/AP1GczPL5fVRORDno0wMszTE_V8VVGnEHCUfBjJOUCljt-1qvyH33w2OYH3qsu42CCX9EAfP3ZHdPO9vk-7msVQYN8YaB0LVZTi7yNgqUT_cH9je9E56Bw=w1200" alt="Neelam Young Master Salon">
+  <img src="https://lh3.googleusercontent.com/pw/AP1GczPLv1PmRn-IBn9RsVM1y0eZHxauYnYVTYNp3vPZojvh-Hm4uLMdKg0kVHvNRjPQV1ce-1oKO7GMdxbsH7sifA7GkczlGSJddL5sZQOUzTaNwlGGjeo=w1200" alt="Salon Interior">
+  <img src="https://lh3.googleusercontent.com/pw/AP1GczPCR3iRLeNzv0_CQnI3XRnaOfPxZSD-4heEP9fqVuEeyfu8cfcY5mh0r3wGyUBo2FI6wAX4fV2qQAC1_hc71V2di3v0CMcQsvWbDcCEVpxXIlN8NR4=w1200" alt="Salon Chairs">
+  <img src="https://lh3.googleusercontent.com/pw/AP1GczNG7aDfsryuxH0tZrPaj6Yt43WxUy3MdAmiuLHASWZS9wg1ew3sWKK_kbFxiHmmwjGq2KOYF0P4Qq_K9lhjzfmBWkxUV1h2hUP4tbFaOxZsDOTe_6s=w1200" alt="Hair Work">
+  <img src="https://lh3.googleusercontent.com/pw/AP1GczNkghS68Ce1xAW0BiN0agFb_hcMdz-3bDHdL80Ww3ecrbFawRXa9ORpSALJN8G4iNeZX5BFGk_cIggMRuXyOkEM5DiRZew8v_vuJTkc4Mz5iIbMoTY=w1200" alt="Balayage">
+</div>
+  <div class="about-text">
+    <p class="en-content">Welcome to Neelam's Young Master — Dehradun's trusted Hair & Beauty Studio. We are a premium unisex salon offering world-class services for men, women, and everyone in between.</p>
+    <p class="hi-content">नीलाम्स यंग मास्टर में आपका स्वागत है — देहरादून का भरोसेमंद हेयर और ब्यूटी स्टूडियो। हम पुरुषों, महिलाओं और सभी के लिए वर्ल्ड-क्लास सेवाएं प्रदान करते हैं।</p>
+    <p class="en-content">From everyday haircuts to elaborate bridal packages, our expert team ensures you leave feeling your absolute best every single time.</p>
+    <p class="hi-content">रोज़ाना के हेयरकट से लेकर ब्राइडल पैकेज तक, हमारी विशेषज्ञ टीम यह सुनिश्चित करती है कि आप हर बार बेहतरीन महसूस करें।</p>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">10+</div><div class="stat-txt"><span class="en-content">Years</span><span class="hi-content">वर्ष</span></div></div>
+    <div class="stat"><div class="stat-num">5k+</div><div class="stat-txt"><span class="en-content">Clients</span><span class="hi-content">ग्राहक</span></div></div>
+    <div class="stat"><div class="stat-num">20+</div><div class="stat-txt"><span class="en-content">Services</span><span class="hi-content">सेवाएं</span></div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <span class="section-label">
+    <span class="en-content">What We Offer</span>
+    <span class="hi-content">हमारी सेवाएं</span>
+  </span>
+  <h2 class="section-title">
+    <span class="en-content">Our <em>Services</em></span>
+    <span class="hi-content">हमारी <em>सेवाएं</em></span>
+  </h2>
+  <div class="divider"></div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-eye"></i></div>
+      <h3><span class="en-content">Eyebrow Beautification</span><span class="hi-content">आइब्रो</span></h3>
+      <p><span class="en-content">Perfect shaping & threading</span><span class="hi-content">परफेक्ट शेपिंग और थ्रेडिंग</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-star"></i></div>
+      <h3><span class="en-content">Eyelashes</span><span class="hi-content">आईलैशेस</span></h3>
+      <p><span class="en-content">Extensions & tinting</span><span class="hi-content">एक्सटेंशन और टिंटिंग</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-sun"></i></div>
+      <h3><span class="en-content">Tanning</span><span class="hi-content">टैनिंग</span></h3>
+      <p><span class="en-content">Natural & spray tanning</span><span class="hi-content">नेचुरल और स्प्रे टैनिंग</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-spa"></i></div>
+      <h3><span class="en-content">Skin Care</span><span class="hi-content">स्किन केयर</span></h3>
+      <p><span class="en-content">Glow & brightening treatments</span><span class="hi-content">ग्लो और ब्राइटनिंग ट्रीटमेंट</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-user-tie"></i></div>
+      <h3><span class="en-content">Shaving</span><span class="hi-content">शेविंग</span></h3>
+      <p><span class="en-content">Classic & luxury shaving</span><span class="hi-content">क्लासिक और लग्जरी शेविंग</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-ring"></i></div>
+      <h3><span class="en-content">Bridal Services</span><span class="hi-content">ब्राइडल सर्विस</span></h3>
+      <p><span class="en-content">Complete bridal packages</span><span class="hi-content">कम्पलीट ब्राइडल पैकेज</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-hand-sparkles"></i></div>
+      <h3><span class="en-content">Acrylic Nails</span><span class="hi-content">एक्रेलिक नेल्स</span></h3>
+      <p><span class="en-content">Nail art & extensions</span><span class="hi-content">नेल आर्ट और एक्सटेंशन</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-shoe-prints"></i></div>
+      <h3><span class="en-content">Pedicure</span><span class="hi-content">पेडीक्योर</span></h3>
+      <p><span class="en-content">Relaxing foot care treatment</span><span class="hi-content">रिलेक्सिंग फुट केयर</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-face-smile"></i></div>
+      <h3><span class="en-content">Facials</span><span class="hi-content">फेशियल</span></h3>
+      <p><span class="en-content">Deep cleansing & glow facials</span><span class="hi-content">डीप क्लींजिंग और ग्लो फेशियल</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-cut"></i></div>
+      <h3><span class="en-content">Haircut</span><span class="hi-content">हेयरकट</span></h3>
+      <p><span class="en-content">Precision cuts for all hair types</span><span class="hi-content">सभी हेयर टाइप के लिए</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-wind"></i></div>
+      <h3><span class="en-content">Blow Dry</span><span class="hi-content">ब्लो ड्राई</span></h3>
+      <p><span class="en-content">Smooth & voluminous finish</span><span class="hi-content">स्मूद और वॉल्यूमिनस फिनिश</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-palette"></i></div>
+      <h3><span class="en-content">Balayage</span><span class="hi-content">बालयाज</span></h3>
+      <p><span class="en-content">Natural hair coloring technique</span><span class="hi-content">नेचुरल हेयर कलरिंग</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-feather"></i></div>
+      <h3><span class="en-content">Body Waxing</span><span class="hi-content">बॉडी वैक्सिंग</span></h3>
+      <p><span class="en-content">Full & partial body waxing</span><span class="hi-content">फुल और पार्शियल बॉडी वैक्सिंग</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-hands"></i></div>
+      <h3><span class="en-content">Massage</span><span class="hi-content">मसाज</span></h3>
+      <p><span class="en-content">Relaxing body & head massage</span><span class="hi-content">रिलेक्सिंग बॉडी और हेड मसाज</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-seedling"></i></div>
+      <h3><span class="en-content">Acne Treatments</span><span class="hi-content">एक्ने ट्रीटमेंट</span></h3>
+      <p><span class="en-content">Clear skin & acne solutions</span><span class="hi-content">क्लियर स्किन और एक्ने सॉल्यूशन</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+      <h3><span class="en-content">Makeup</span><span class="hi-content">मेकअप</span></h3>
+      <p><span class="en-content">Party, event & daily makeup</span><span class="hi-content">पार्टी, इवेंट और डेली मेकअप</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-hand"></i></div>
+      <h3><span class="en-content">Manicure</span><span class="hi-content">मैनीक्योर</span></h3>
+      <p><span class="en-content">Nail care & beautification</span><span class="hi-content">नेल केयर और ब्यूटिफिकेशन</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-droplet"></i></div>
+      <h3><span class="en-content">Shampoo & Conditioning</span><span class="hi-content">शैम्पू और कंडीशनिंग</span></h3>
+      <p><span class="en-content">Deep cleanse & nourish</span><span class="hi-content">डीप क्लींज और नरिश</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-hot-tub"></i></div>
+      <h3><span class="en-content">Spa Services</span><span class="hi-content">स्पा सर्विस</span></h3>
+      <p><span class="en-content">Full body relaxation spa</span><span class="hi-content">फुल बॉडी रिलेक्सेशन स्पा</span></p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="fas fa-scissors"></i></div>
+      <h3><span class="en-content">Hairstyling</span><span class="hi-content">हेयरस्टाइलिंग</span></h3>
+      <p><span class="en-content">Curls, straightening & updos</span><span class="hi-content">कर्ल, स्ट्रेटनिंग और अपडो</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMING -->
+<section id="timing">
+  <span class="section-label">
+    <span class="en-content">Working Hours</span>
+    <span class="hi-content">काम का समय</span>
+  </span>
+  <h2 class="section-title">
+    <span class="en-content">We Are <em>Open</em></span>
+    <span class="hi-content">हम <em>खुले हैं</em></span>
+  </h2>
+  <div class="divider"></div>
+  <div class="timing-grid">
+    <div class="timing-card">
+      <div><span class="day-name"><span class="en-content">Monday</span><span class="hi-content">सोमवार</span></span><span class="day-hi"></span></div>
+      <div class="day-time">10:00 AM – 8:00 PM<br><span class="open-badge">Open</span></div>
+    </div>
+    <div class="timing-card">
+      <div><span class="day-name"><span class="en-content">Tuesday</span><span class="hi-content">मंगलवार</span></span></div>
+      <div class="day-time">10:00 AM – 8:00 PM<br><span class="open-badge">Open</span></div>
+    </div>
+    <div class="timing-card">
+      <div><span class="day-name"><span class="en-content">Wednesday</span><span class="hi-content">बुधवार</span></span></div>
+      <div class="day-time">10:00 AM – 8:00 PM<br><span class="open-badge">Open</span></div>
+    </div>
+    <div class="timing-card">
+      <div><span class="day-name"><span class="en-content">Thursday</span><span class="hi-content">गुरुवार</span></span></div>
+      <div class="day-time">10:00 AM – 8:00 PM<br><span class="open-badge">Open</span></div>
+    </div>
+    <div class="timing-card">
+      <div><span class="day-name"><span class="en-content">Friday</span><span class="hi-content">शुक्रवार</span></span></div>
+      <div class="day-time">10:00 AM – 8:00 PM<br><span class="open-badge">Open</span></div>
+    </div>
+    <div class="timing-card">
+      <div><span class="day-name"><span class="en-content">Saturday</span><span class="hi-content">शनिवार</span></span></div>
+      <div class="day-time">10:00 AM – 8:00 PM<br><span class="open-badge">Open</span></div>
+    </div>
+    <div class="timing-card">
+      <div><span class="day-name"><span class="en-content">Sunday</span><span class="hi-content">रविवार</span></span></div>
+      <div class="day-time">10:00 AM – 8:00 PM<br><span class="open-badge">Open</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <span class="section-label">
+    <span class="en-content">Client Reviews</span>
+    <span class="hi-content">ग्राहक समीक्षाएं</span>
+  </span>
+  <h2 class="section-title">
+    <span class="en-content">What Our <em>Clients Say</em></span>
+    <span class="hi-content">हमारे <em>ग्राहक क्या कहते हैं</em></span>
+  </h2>
+  <div class="divider"></div>
+  <div class="testi-cards">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="en-content">"Best salon in Dehradun! The bridal makeup was absolutely perfect. Every guest complimented me!"</p>
+      <p class="hi-content">"देहरादून का सबसे अच्छा सैलून! ब्राइडल मेकअप बिल्कुल परफेक्ट था।"</p>
+      <div class="testi-author">
+        <div class="testi-avatar-init">PR</div>
+        <div><div class="testi-name">Priya Rawat</div><div class="testi-role"><span class="en-content">Bridal Client</span><span class="hi-content">ब्राइडल क्लाइंट</span></div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="en-content">"Amazing haircut and balayage! The staff is so professional and friendly. Highly recommend!"</p>
+      <p class="hi-content">"बेहतरीन हेयरकट और बालयाज! स्टाफ बहुत प्रोफेशनल और मिलनसार है।"</p>
+      <div class="testi-author">
+        <div class="testi-avatar-init">AS</div>
+        <div><div class="testi-name">Ananya Singh</div><div class="testi-role"><span class="en-content">Regular Client</span><span class="hi-content">नियमित ग्राहक</span></div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="en-content">"The facial treatment transformed my skin! Clean, hygienic salon with top-quality products."</p>
+      <p class="hi-content">"फेशियल ट्रीटमेंट ने मेरी स्किन बदल दी! साफ, हाइजेनिक सैलून।"</p>
+      <div class="testi-author">
+        <div class="testi-avatar-init">RN</div>
+        <div><div class="testi-name">Riya Negi</div><div class="testi-role"><span class="en-content">Skin Care Client</span><span class="hi-content">स्किन केयर क्लाइंट</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL MEDIA -->
+<section id="social">
+  <span class="section-label">
+    <span class="en-content">Follow Us</span>
+    <span class="hi-content">हमें फॉलो करें</span>
+  </span>
+  <h2 class="section-title" style="text-align:center">
+    <span class="en-content">Connect With <em>Us</em></span>
+    <span class="hi-content">हमसे <em>जुड़ें</em></span>
+  </h2>
+  <div class="divider center"></div>
+  <p style="text-align:center;color:#888;font-size:0.9rem;margin-bottom:26px;">
+    <span class="en-content">Stay updated with latest looks & offers!</span>
+    <span class="hi-content">लेटेस्ट लुक और ऑफर के लिए जुड़ें!</span>
+  </p>
+  <div class="social-cards">
+    <a href="https://instagram.com/YOUR_INSTAGRAM" target="_blank" class="social-card instagram">
+      <i class="fab fa-instagram"></i>
+      <span>Instagram</span>
+    </a>
+    <a href="https://facebook.com/YOUR_FACEBOOK" target="_blank" class="social-card facebook">
+      <i class="fab fa-facebook-f"></i>
+      <span>Facebook</span>
+    </a>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <span class="section-label">
+    <span class="en-content">Reserve Your Spot</span>
+    <span class="hi-content">अपनी जगह बुक करें</span>
+  </span>
+  <h2 class="section-title">
+    <span class="en-content">Book <em>Appointment</em></span>
+    <span class="hi-content"><em>अपॉइंटमेंट</em> बुक करें</span>
+  </h2>
+  <div class="divider"></div>
+  <ul class="booking-perks">
+    <li><i class="fas fa-check-circle"></i> <span class="en-content">Free consultation for new clients</span><span class="hi-content">नए ग्राहकों के लिए फ्री कंसल्टेशन</span></li>
+    <li><i class="fas fa-check-circle"></i> <span class="en-content">Open 7 days a week</span><span class="hi-content">सप्ताह के 7 दिन खुला</span></li>
+    <li><i class="fas fa-check-circle"></i> <span class="en-content">WhatsApp confirmation</span><span class="hi-content">WhatsApp पर कन्फर्मेशन</span></li>
+    <li><i class="fas fa-check-circle"></i> <span class="en-content">Expert staff for all services</span><span class="hi-content">सभी सेवाओं के लिए विशेषज्ञ स्टाफ</span></li>
+  </ul>
+  <div class="form-box">
+    <h3><span class="en-content">Book Appointment</span><span class="hi-content">अपॉइंटमेंट बुक करें</span></h3>
+    <div class="form-group"><label><span class="en-content">Full Name</span><span class="hi-content">पूरा नाम</span></label><input type="text" id="fname" placeholder="Your name / आपका नाम"></div>
+    <div class="form-group"><label><span class="en-content">Phone Number</span><span class="hi-content">फोन नंबर</span></label><input type="tel" id="fphone" placeholder="+91 99971 88988"></div>
+    <div class="form-group"><label><span class="en-content">Preferred Date</span><span class="hi-content">पसंदीदा तारीख</span></label><input type="date" id="fdate"></div>
+    <div class="form-group"><label><span class="en-content">Preferred Time</span><span class="hi-content">पसंदीदा समय</span></label><input type="time" id="ftime" min="10:00" max="20:00"></div>
+    <div class="form-group">
+      <label><span class="en-content">Select Service</span><span class="hi-content">सेवा चुनें</span></label>
+      <select id="fservice">
+        <option value="">Choose / चुनें...</option>
+        <option>Eyebrow Beautification / आइब्रो</option>
+        <option>Eyelashes / आईलैशेस</option>
+        <option>Tanning / टैनिंग</option>
+        <option>Skin Care / स्किन केयर</option>
+        <option>Shaving / शेविंग</option>
+        <option>Bridal Services / ब्राइडल सर्विस</option>
+        <option>Acrylic Nails / एक्रेलिक नेल्स</option>
+        <option>Pedicure / पेडीक्योर</option>
+        <option>Facials / फेशियल</option>
+        <option>Haircut / हेयरकट</option>
+        <option>Blow Dry / ब्लो ड्राई</option>
+        <option>Balayage / बालयाज</option>
+        <option>Body Waxing / बॉडी वैक्सिंग</option>
+        <option>Massage / मसाज</option>
+        <option>Acne Treatment / एक्ने ट्रीटमेंट</option>
+        <option>Makeup / मेकअप</option>
+        <option>Manicure / मैनीक्योर</option>
+        <option>Shampoo & Conditioning</option>
+        <option>Spa Services / स्पा सर्विस</option>
+        <option>Hairstyling / हेयरस्टाइलिंग</option>
+      </select>
+    </div>
+    <div class="form-group"><label><span class="en-content">Special Requests</span><span class="hi-content">विशेष अनुरोध</span></label><textarea rows="3" id="fnote" placeholder="Any requests / कोई अनुरोध..."></textarea></div>
+    <button class="submit-btn" id="submitBtn">
+      <span class="en-content">Send via WhatsApp →</span>
+      <span class="hi-content">WhatsApp पर भेजें →</span>
+    </button>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <h2 class="section-title">
+    <span class="en-content">Stay <em>Updated</em></span>
+    <span class="hi-content">अपडेट <em>रहें</em></span>
+  </h2>
+  <p>
+    <span class="en-content">Subscribe for exclusive offers & beauty tips.</span>
+    <span class="hi-content">एक्सक्लूसिव ऑफर और ब्यूटी टिप्स के लिए सब्सक्राइब करें।</span>
+  </p>
+  <div class="nl-form">
+    <input type="email" placeholder="Email address / ईमेल">
+    <button id="nlBtn">
+      <span class="en-content">Subscribe</span>
+      <span class="hi-content">सब्सक्राइब</span>
+    </button>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <span class="section-label">
+    <span class="en-content">Find Us</span>
+    <span class="hi-content">हमें खोजें</span>
+  </span>
+  <h2 class="section-title">
+    <span class="en-content">Visit <em>Our Salon</em></span>
+    <span class="hi-content">हमारे <em>सैलून आएं</em></span>
+  </h2>
+  <div class="divider"></div>
+  <div class="contact-detail">
+    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+    <div>
+      <h4><span class="en-content">Address</span><span class="hi-content">पता</span></h4>
+      <p>1/6B, Idgah Rd, Prakash Nagar,<br>Govind Garh, Khurbura Mohalla,<br>Dehradun, Uttarakhand</p>
+    </div>
+  </div>
+  <div class="contact-detail">
+    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+    <div>
+      <h4><span class="en-content">Call / WhatsApp</span><span class="hi-content">कॉल / WhatsApp</span></h4>
+      <p>+91 99971 88988</p>
+      <p style="font-size:0.8rem;color:#aaa;margin-top:2px;">
+        <span class="en-content">Mon–Sun: 10:00 AM – 8:00 PM</span>
+        <span class="hi-content">सोम–रवि: सुबह 10 – रात 8 बजे</span>
+      </p>
+    </div>
+  </div>
+  <div class="social-icons">
+    <a href="https://instagram.com/YOUR_INSTAGRAM" class="s-icon" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://facebook.com/YOUR_FACEBOOK" class="s-icon" target="_blank"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://wa.me/919997188988" class="s-icon" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <div class="map-wrap">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3444.5!2d78.0322!3d30.3165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39092592506a85b5%3A0x5b5e8e3b1f0a4b3a!2sKhurbura+Mohalla%2C+Dehradun!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo-en">Neelam's Young Master</span>
+  <span class="footer-logo-hi">नीलाम्स यंग मास्टर, हेयर & ब्यूटी स्टूडियो</span>
+  <p><span class="en-content">Hair & Beauty Studio · Unisex Salon · Dehradun</span><span class="hi-content">हेयर & ब्यूटी स्टूडियो · यूनिसेक्स सैलून · देहरादून</span></p>
+  <p>© 2025 Neelam's Young Master. All rights reserved. | <a href="#">Privacy Policy</a></p>
+</footer>
+
+<a href="https://wa.me/919997188988?text=Hello%20Neelam's%20Young%20Master!%20I%20want%20to%20book%20an%20appointment." class="whatsapp-btn" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+// Language toggle
+function setLang(lang) {
+  if (lang === 'hi') {
+    document.body.classList.add('hindi-mode');
+    document.getElementById('btnHi').classList.add('active');
+    document.getElementById('btnEn').classList.remove('active');
+  } else {
+    document.body.classList.remove('hindi-mode');
+    document.getElementById('btnEn').classList.add('active');
+    document.getElementById('btnHi').classList.remove('active');
+  }
+}
+
+// Mobile menu
+document.getElementById('menuBtn').addEventListener('click', function() {
+  document.getElementById('mobileMenu').classList.add('open');
+});
+document.getElementById('closeBtn').addEventListener('click', function() {
+  document.getElementById('mobileMenu').classList.remove('open');
+});
+var menuLinks = document.querySelectorAll('.menu-link');
+menuLinks.forEach(function(link) {
+  link.addEventListener('click', function() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  });
+});
+
+// WhatsApp booking
+document.getElementById('submitBtn').addEventListener('click', function() {
+  var name = document.getElementById('fname').value || 'N/A';
+  var phone = document.getElementById('fphone').value || 'N/A';
+  var date = document.getElementById('fdate').value || 'N/A';
+  var time = document.getElementById('ftime').value || 'N/A';
+  var service = document.getElementById('fservice').value || 'N/A';
+  var note = document.getElementById('fnote').value || 'None';
+  var msg = "Hello Neelam's Young Master!%0A%0A"
+    + "I want to book an appointment.%0A%0A"
+    + "Name: " + name + "%0A"
+    + "Phone: " + phone + "%0A"
+    + "Date: " + date + "%0A"
+    + "Time: " + time + "%0A"
+    + "Service: " + service + "%0A"
+    + "Note: " + note;
+  window.open('https://wa.me/919997188988?text=' + msg, '_blank');
+});
+
+// Newsletter
+document.getElementById('nlBtn').addEventListener('click', function() {
+  this.textContent = '✓ Done!';
+  var btn = this;
+  setTimeout(function() { btn.innerHTML = '<span class="en-content">Subscribe</span><span class="hi-content">सब्सक्राइब</span>'; }, 2500);
+});
+
+// Check if open right now
+var now = new Date();
+var hour = now.getHours();
+var openBadges = document.querySelectorAll('.open-badge');
+if (hour < 10 || hour >= 20) {
+  openBadges.forEach(function(b) {
+    b.textContent = 'Closed';
+    b.style.background = '#e53935';
+  });
+}
+</script>
+</body>
+</html>
